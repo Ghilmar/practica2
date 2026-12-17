@@ -1,0 +1,23 @@
+// 1. TODAS las reglas @use deben ir primero
+@use '@angular/material' as mat;
+
+// 2. Luego van tus @import (ej. Google Fonts, Tailwind, etc.)
+@import url('https://googleapis.com');
+
+// 3. Después va la configuración del tema de Material y tus estilos CSS
+html {
+  @include mat.theme((
+    color: (
+      theme-type: light,
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}

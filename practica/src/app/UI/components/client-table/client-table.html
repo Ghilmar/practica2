@@ -1,0 +1,176 @@
+
+<div class="clients-container">
+
+  <div class="clients-card">
+
+    <!-- ENCABEZADO -->
+    <div class="clients-header">
+
+      <div class="header-info">
+
+        <div class="header-icon">
+          <i class="bi bi-people-fill"></i>
+        </div>
+
+        <div>
+          <h2>Lista de clientes</h2>
+          <p>Administra y consulta los clientes registrados.</p>
+        </div>
+
+      </div>
+
+      <div class="clients-counter">
+        <span>Total de clientes</span>
+        <strong>{{ totalItems() }}</strong>
+      </div>
+
+    </div>
+
+    <!-- TABLA -->
+    <div class="table-responsive">
+
+      <table class="clients-table">
+
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Dirección</th>
+            <th>Celular</th>
+            <th>CI</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (item of paginatedClients(); track $index; let i = $index) {
+
+            <tr>
+
+              <td class="number-cell">
+                {{ (currentPage() - 1) * pageSize + i + 1 }}
+              </td>
+
+              <td class="name-cell">
+                <div class="client-name">
+
+                  <div class="avatar">
+                    {{ item.nombre.charAt(0).toUpperCase() }}
+                  </div>
+
+                  {{ item.nombre }}
+
+                </div>
+              </td>
+
+              <td>{{ item.apellido }}</td>
+
+              <td>{{ item.direccion }}</td>
+
+              <td>
+                <span class="phone-badge">
+                  <i class="bi bi-telephone"></i>
+                  {{ item.celular }}
+                </span>
+              </td>
+
+              <td>
+                <span class="ci-badge">
+                  {{ item.ci }}
+                </span>
+              </td>
+
+            </tr>
+
+          }
+
+          @empty {
+
+            <tr>
+              <td colspan="6">
+
+                <div class="empty-state">
+                  <i class="bi bi-person-x"></i>
+
+                  <h3>No hay clientes registrados</h3>
+
+                  <p>Cuando registres un cliente, aparecerá en esta tabla.</p>
+                </div>
+
+              </td>
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <!-- PIE DE TABLA Y PAGINADOR -->
+    @if (totalItems() > 0) {
+
+      <div class="table-footer">
+
+        <div class="pagination-info">
+
+          Mostrando
+          <strong>{{ startItem() }}</strong>
+          a
+          <strong>{{ endItem() }}</strong>
+          de
+          <strong>{{ totalItems() }}</strong>
+          clientes
+
+        </div>
+
+        <div class="pagination">
+
+          <!-- ANTERIOR -->
+          <button
+            class="page-btn navigation-btn"
+            [disabled]="currentPage() === 1"
+            (click)="previousPage()">
+
+            <i class="bi bi-chevron-left"></i>
+            <span>Anterior</span>
+
+          </button>
+
+          <!-- NÚMEROS DE PÁGINA -->
+          @for (page of pageNumbers(); track page) {
+
+            <button
+              class="page-btn number-btn"
+              [class.active]="currentPage() === page"
+              [attr.aria-current]="currentPage() === page ? 'page' : null"
+              (click)="goToPage(page)">
+
+              {{ page }}
+
+            </button>
+
+          }
+
+          <!-- SIGUIENTE -->
+          <button
+            class="page-btn navigation-btn"
+            [disabled]="currentPage() === totalPages()"
+            (click)="nextPage()">
+
+            <span>Siguiente</span>
+            <i class="bi bi-chevron-right"></i>
+
+          </button>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</div>

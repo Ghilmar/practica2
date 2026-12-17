@@ -1,0 +1,84 @@
+
+<div class="page-container">
+  <div class="form-card">
+
+    <div class="form-header">
+      <div class="header-icon">
+        <i class="bi bi-person-plus-fill"></i>
+      </div>
+
+      <h2>Registro de clientes</h2>
+      <p>Completa los siguientes datos para registrar un nuevo cliente.</p>
+    </div>
+
+    <form [formGroup]="clientForm" (ngSubmit)="addCliente()">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="nombre">Nombre</label>
+          <input
+            id="nombre"
+            type="text"
+            formControlName="nombre"
+            placeholder="Ingresa el nombre">
+        </div>
+
+        <div class="form-group">
+          <label for="apellido">Apellido</label>
+          <input
+            id="apellido"
+            type="text"
+            formControlName="apellido"
+            placeholder="Ingresa el apellido">
+        </div>
+
+        <div class="form-group full-width">
+          <label for="direccion">Dirección</label>
+          <input
+            id="direccion"
+            type="text"
+            formControlName="direccion"
+            placeholder="Ingresa la dirección">
+        </div>
+
+        <div class="form-group">
+          <label for="celular">Celular</label>
+          <input
+            id="celular"
+            type="tel"
+            formControlName="celular"
+            placeholder="Ej. 70000000">
+        </div>
+
+        <div class="form-group">
+          <label for="ci">Carnet de identidad (CI)</label>
+          <input
+            id="ci"
+            type="text"
+            formControlName="ci"
+            placeholder="Ingresa el CI">
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="submit"
+          [disabled]="clientForm.invalid">
+          <i class="bi bi-check-circle"></i>
+          Registrar cliente
+        </button>
+      </div>
+
+    </form>
+
+    <div class="form-preview">
+      <details>
+        <summary>Ver datos del formulario (JSON)</summary>
+        <pre>{{ clientForm.value | json }}</pre>
+      </details>
+    </div>
+
+  </div>
+</div>
